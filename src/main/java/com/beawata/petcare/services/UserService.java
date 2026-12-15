@@ -9,7 +9,7 @@ import com.beawata.petcare.entities.User;
 import com.beawata.petcare.projections.UserDetailsProjection;
 import com.beawata.petcare.repositories.RoleRepository;
 import com.beawata.petcare.repositories.UserRepository;
-import com.beawata.petcare.services.exceptions.DataBaseException;
+import com.beawata.petcare.services.exceptions.DatabaseException;
 import com.beawata.petcare.services.exceptions.ResourceNotFoundException;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -92,7 +92,7 @@ public class UserService implements UserDetailsService {
             userRepository.deleteById(id);
         }
         catch (DataIntegrityViolationException e) {
-            throw new DataBaseException("Falha na integridade referencial");
+            throw new DatabaseException("Falha na integridade referencial");
         }
     }
 

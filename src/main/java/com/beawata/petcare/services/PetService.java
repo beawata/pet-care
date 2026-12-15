@@ -1,12 +1,11 @@
 package com.beawata.petcare.services;
 
-import com.beawata.petcare.dto.EspecieDTO;
 import com.beawata.petcare.dto.PetDTO;
 import com.beawata.petcare.entities.Especie;
 import com.beawata.petcare.entities.Pet;
 import com.beawata.petcare.repositories.EspecieRepository;
 import com.beawata.petcare.repositories.PetRepository;
-import com.beawata.petcare.services.exceptions.DataBaseException;
+import com.beawata.petcare.services.exceptions.DatabaseException;
 import com.beawata.petcare.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -15,9 +14,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class PetService {
@@ -80,7 +76,7 @@ public class PetService {
             petRepository.deleteById(id);
         }
         catch (DataIntegrityViolationException e) {
-            throw new DataBaseException("Falha na integridade referencial");
+            throw new DatabaseException("Falha na integridade referencial");
         }
     }
 

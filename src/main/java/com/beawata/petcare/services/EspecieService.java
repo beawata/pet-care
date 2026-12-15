@@ -3,7 +3,7 @@ package com.beawata.petcare.services;
 import com.beawata.petcare.dto.EspecieDTO;
 import com.beawata.petcare.entities.Especie;
 import com.beawata.petcare.repositories.EspecieRepository;
-import com.beawata.petcare.services.exceptions.DataBaseException;
+import com.beawata.petcare.services.exceptions.DatabaseException;
 import com.beawata.petcare.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -68,7 +68,7 @@ public class EspecieService {
             especieRepository.deleteById(id);
         }
         catch (DataIntegrityViolationException e) {
-            throw new DataBaseException("Falha na integridade referencial");
+            throw new DatabaseException("Falha na integridade referencial");
         }
     }
 
