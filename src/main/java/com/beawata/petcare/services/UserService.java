@@ -38,6 +38,9 @@ public class UserService implements UserDetailsService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @Autowired
+    private AuthService authService;
+
     //Método para buscar todos os usuários páginados
     @Transactional(readOnly = true)
     public Page<UserDTO> findAllPaged(Pageable pageable) {
@@ -65,6 +68,13 @@ public class UserService implements UserDetailsService {
 
         entity.setPassword(passwordEncoder.encode(dto.getPassword()));
         entity = userRepository.save(entity);
+        return new UserDTO(entity);
+    }
+
+    //Método para receber o usuário logado
+    @Transactional(readOnly = true)
+    public UserDTO findMe() {
+        User entity = authService.authenticated();
         return new UserDTO(entity);
     }
 

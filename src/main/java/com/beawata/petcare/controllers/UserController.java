@@ -4,6 +4,7 @@ import com.beawata.petcare.dto.PetDTO;
 import com.beawata.petcare.dto.UserDTO;
 import com.beawata.petcare.dto.UserInsertDTO;
 import com.beawata.petcare.dto.UserUpdateDTO;
+import com.beawata.petcare.services.AuthService;
 import com.beawata.petcare.services.UserService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,11 +24,19 @@ public class UserController {
     @Autowired
     UserService userService;
 
+
     //Método GET para listar todos os users
     @GetMapping
     public ResponseEntity<Page<UserDTO>> findAll(Pageable pageable) {
         Page<UserDTO> list = userService.findAllPaged(pageable);
         return ResponseEntity.ok().body(list);
+    }
+
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_TUTOR')")
+    @GetMapping(value = "/me")
+    public ResponseEntity<UserDTO> findMe() {
+        UserDTO dto = userService.findMe();
+        return ResponseEntity.ok().body(dto);
     }
 
     //Método POST para cadastrar um user
