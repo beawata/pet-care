@@ -11,4 +11,6 @@ import org.springframework.stereotype.Repository;
 public interface RotinaRepository extends JpaRepository<Rotina, Long> {
 
     Page<Rotina> findByPetId(Long id, Pageable pageable);
+
+    Page<Rotina> findByPetTutorId(Long tutorId, Pageable pageable);
 }
