@@ -39,6 +39,14 @@ public class UserController {
         return ResponseEntity.ok().body(dto);
     }
 
+    //Método GET para buscar um user pelo id
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_TUTOR')")
+    @GetMapping(value = "/{id}")
+    public ResponseEntity<UserDTO> findById(@PathVariable Long id) {
+        UserDTO dto = userService.findById(id);
+        return ResponseEntity.ok().body(dto);
+    }
+
     //Método POST para cadastrar um user
     @PostMapping
     public ResponseEntity<UserDTO> insert(@Valid @RequestBody UserInsertDTO dto) {

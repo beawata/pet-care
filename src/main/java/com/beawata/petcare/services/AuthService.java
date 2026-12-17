@@ -2,6 +2,7 @@ package com.beawata.petcare.services;
 
 import com.beawata.petcare.entities.User;
 import com.beawata.petcare.repositories.UserRepository;
+import com.beawata.petcare.services.exceptions.ForbiddenException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,6 +25,17 @@ public class AuthService {
         }
         catch (Exception e) {
             throw new UsernameNotFoundException("Invalid user");
+        }
+    }
+
+
+    public void validateSelfOrAdmin(Long userId) {
+        User me = authenticated();
+        if (me.hasRole("ROLE_ADMIN")) {
+            return;
+        }
+        if (!me.getId().equals(userId)) {
+            throw new ForbiddenException("Access denied. Should be self or admin");
         }
     }
 }

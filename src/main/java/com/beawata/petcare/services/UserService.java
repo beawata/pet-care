@@ -51,6 +51,7 @@ public class UserService implements UserDetailsService {
     //Método para buscar usuário por id
     @Transactional(readOnly = true)
     public UserDTO findById(Long id){
+        authService.validateSelfOrAdmin(id);
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
         return new UserDTO(user);
@@ -82,6 +83,7 @@ public class UserService implements UserDetailsService {
     @Transactional
     public UserDTO update(Long id, UserUpdateDTO dto) {
         try {
+            authService.validateSelfOrAdmin(id);
             User entity = userRepository.getOne(id);
             copyDtoToEntity(dto, entity);
             entity = userRepository.save(entity);
