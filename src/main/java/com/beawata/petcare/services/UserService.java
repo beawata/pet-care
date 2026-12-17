@@ -11,6 +11,7 @@ import com.beawata.petcare.repositories.RoleRepository;
 import com.beawata.petcare.repositories.UserRepository;
 import com.beawata.petcare.services.exceptions.DatabaseException;
 import com.beawata.petcare.services.exceptions.ResourceNotFoundException;
+import com.beawata.petcare.util.CustomUserUtil;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -40,6 +41,7 @@ public class UserService implements UserDetailsService {
 
     @Autowired
     private AuthService authService;
+
 
     //Método para buscar todos os usuários páginados
     @Transactional(readOnly = true)
@@ -140,4 +142,6 @@ public class UserService implements UserDetailsService {
 
         return user;
     }
+
+
 }
