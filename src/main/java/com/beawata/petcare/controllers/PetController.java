@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -21,6 +22,7 @@ public class PetController {
     private PetService petService;
 
     //Método GET para listar todos os pets
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_TUTOR')")
     @GetMapping
     public ResponseEntity<Page<PetDTO>> findAll(Pageable pageable) {
         Page<PetDTO> list = petService.findAllPaged(pageable);
@@ -28,6 +30,7 @@ public class PetController {
     }
 
     //Método GET para listar um pet pelo id
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_TUTOR')")
     @GetMapping(value = "/{id}")
     public ResponseEntity<PetDTO> findById(@PathVariable Long id) {
         PetDTO dto = petService.findById(id);
@@ -45,6 +48,7 @@ public class PetController {
     }
 
     //Método PUT para atualizar um pet
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_TUTOR')")
     @PutMapping(value = "/{id}")
     public ResponseEntity<PetDTO> update(@PathVariable Long id, @Valid @RequestBody PetDTO dto) {
         dto.setId(id);
@@ -53,6 +57,7 @@ public class PetController {
     }
 
     //Método DELETE para deletar um pet
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_TUTOR')")
     @DeleteMapping(value = "/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         petService.delete(id);

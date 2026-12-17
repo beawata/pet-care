@@ -3,6 +3,7 @@ package com.beawata.petcare.services;
 import com.beawata.petcare.dto.PetDTO;
 import com.beawata.petcare.entities.Especie;
 import com.beawata.petcare.entities.Pet;
+import com.beawata.petcare.entities.User;
 import com.beawata.petcare.repositories.EspecieRepository;
 import com.beawata.petcare.repositories.PetRepository;
 import com.beawata.petcare.services.exceptions.DatabaseException;
@@ -24,10 +25,19 @@ public class PetService {
     @Autowired
     private EspecieRepository especieRepository;
 
+    @Autowired
+    private AuthService authService;
+
     //Método GET para listar todos os pets
     @Transactional(readOnly = true)
     public Page<PetDTO> findAllPaged(Pageable pageable) {
-        Page<Pet> list = petRepository.findAll(pageable);
+        User user = authService.authenticated();
+        Page<Pet> list;
+        if (user.hasRole("ROLE_ADMIN")) {
+           list = petRepository.findAll(pageable);
+        } else {
+            list = petRepository.findByTutorId(user.getId(), pageable);
+        }
 
         //converter lista de pets em uma lista de PetDTO
         return list.map(x -> new PetDTO(x));
@@ -38,6 +48,7 @@ public class PetService {
     public PetDTO findById(Long id) {
         Pet pet = petRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Pet não encontrado"));
+        authService.validateSelfOrAdmin(pet.getTutor().getId());
         return new PetDTO(pet);
     }
 
@@ -56,6 +67,7 @@ public class PetService {
         try {
             Pet entity = petRepository.findById(dto.getId())
                     .orElseThrow(() -> new ResourceNotFoundException("Pet não encontrado"));
+            authService.validateSelfOrAdmin(entity.getTutor().getId());
             copyDtoToEntity(dto, entity);
             entity = petRepository.save(entity);
             return new PetDTO(entity);
@@ -73,6 +85,7 @@ public class PetService {
             throw new ResourceNotFoundException("Pet não encontrado");
         }
         try {
+            authService.validateSelfOrAdmin(petRepository.findById(id).get().getTutor().getId());
             petRepository.deleteById(id);
         }
         catch (DataIntegrityViolationException e) {

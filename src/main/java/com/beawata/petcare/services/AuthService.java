@@ -35,7 +35,7 @@ public class AuthService {
             return;
         }
         if (!me.getId().equals(userId)) {
-            throw new ForbiddenException("Access denied. Should be self or admin");
+            throw new ForbiddenException("Acesso negado.");
         }
     }
 }
