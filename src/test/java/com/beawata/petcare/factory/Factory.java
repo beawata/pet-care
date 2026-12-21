@@ -1,9 +1,7 @@
 package com.beawata.petcare.factory;
 
-import com.beawata.petcare.entities.Especie;
-import com.beawata.petcare.entities.Pet;
-import com.beawata.petcare.entities.Role;
-import com.beawata.petcare.entities.User;
+import com.beawata.petcare.entities.*;
+import net.bytebuddy.asm.Advice;
 
 import java.time.LocalDate;
 
@@ -24,5 +22,9 @@ public class Factory {
         pet.setEspecie(createEspecie());
         pet.setTutor(createUser());
         return pet;
+    }
+
+    public static Rotina createRotina() {
+        return new Rotina(1L, LocalDate.now(), 10.5, true, "Tudo bem", createPet());
     }
 }
