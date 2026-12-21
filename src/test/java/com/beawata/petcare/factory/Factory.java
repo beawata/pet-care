@@ -1,5 +1,7 @@
 package com.beawata.petcare.factory;
 
+import com.beawata.petcare.entities.Especie;
+import com.beawata.petcare.entities.Pet;
 import com.beawata.petcare.entities.Role;
 import com.beawata.petcare.entities.User;
 
@@ -13,5 +15,14 @@ public class Factory {
         return user;
     }
 
+    public static Especie createEspecie() {
+        return new Especie(1L, "Cachorro", "Melhor amigo do homem");
+    }
 
+    public static Pet createPet() {
+        Pet pet = new Pet(1L, "Thor", LocalDate.parse("2020-05-10"), "N/A");
+        pet.setEspecie(createEspecie());
+        pet.setTutor(createUser());
+        return pet;
+    }
 }
