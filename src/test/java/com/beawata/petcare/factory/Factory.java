@@ -27,4 +27,16 @@ public class Factory {
     public static Rotina createRotina() {
         return new Rotina(1L, LocalDate.now(), 10.5, true, "Tudo bem", createPet());
     }
+
+    public static User createTutor() {
+        User tutor = new User(1L, "Maria", "maria@gmail.com", "988888888", LocalDate.parse("2000-01-01"), "123456");
+        tutor.getRoles().add(new Role(1L, "ROLE_TUTOR"));
+        return tutor;
+    }
+
+    public static User createAdmin() {
+        User tutor = new User(2L, "Alex", "alex@gmail.com", "988888888", LocalDate.parse("2000-01-01"), "123456");
+        tutor.getRoles().add(new Role(2L, "ROLE_ADMIN"));
+        return tutor;
+    }
 }

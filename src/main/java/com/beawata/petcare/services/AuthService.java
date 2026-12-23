@@ -19,18 +19,35 @@ public class AuthService {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private CustomUserUtil userUtil;
 
     protected User authenticated() {
+        String username;
         try {
-            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-            Jwt jwtPrincipal = (Jwt) authentication.getPrincipal();
-            String username = jwtPrincipal.getClaim("username");
-            return userRepository.findByEmail(username);
-        }
-        catch (Exception e) {
+            username = userUtil.getLoggedUsername();
+        } catch (Exception e) {
             throw new UsernameNotFoundException("Invalid user");
         }
+
+        User user = userRepository.findByEmail(username);
+        if (user == null) {
+            throw new UsernameNotFoundException("Invalid user");
+        }
+        return user;
     }
+
+//    protected User authenticated() {
+//        try {
+//            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+//            Jwt jwtPrincipal = (Jwt) authentication.getPrincipal();
+//            String username = jwtPrincipal.getClaim("username");
+//            return userRepository.findByEmail(username);
+//        }
+//        catch (Exception e) {
+//            throw new UsernameNotFoundException("Invalid user");
+//        }
+//    }
 
 
     public void validateSelfOrAdmin(Long userId) {
